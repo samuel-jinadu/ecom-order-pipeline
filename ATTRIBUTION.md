@@ -10,7 +10,12 @@ This project uses third-party data licensed under Creative Commons.
 ### Modifications
 * **Modified:** Yes
 * **Summary of Changes:**
-  * TODO
+  * Partitioned orders deterministically (via `abs(hash(order_id)) % 100`) into three synthetic sales channels: Shopify (50%), Amazon (30%), and Wholesale (20%).
+  * Reshaped each channel into distinct file formats, schemas, and nesting structures (nested JSON for Shopify, nested `OrderTotal` struct JSON for Amazon, and flat `ALL_CAPS` CSV with `MM/dd/yyyy` dates for Wholesale).
+  * Split all feeds chronologically at `2018-01-01` into two incremental batches (`batch_1` and `batch_2`).
+  * Joined `customer_unique_id` from `olist_customers_dataset.csv` to preserve repeat-buyer identity, synthesized deterministic placeholder emails (`<customer_unique_id>@gmail.com`), and aggregated payment totals (`SUM(payment_value)`) from `olist_order_payments_dataset.csv`.
+  * Nested line items (`olist_order_items_dataset.csv`) directly inside Shopify order records and exported separate per-channel line-item feeds for Amazon (`JSON`) and Wholesale (`CSV`).
+  * No external records were added; all underlying commercial values remain derived from the original Olist tables.
 
 ### Redistribution & Usage Notice
 * **Non-Commercial:** This dataset and any derivative works may not be used for commercial purposes.
