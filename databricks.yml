@@ -1,0 +1,28 @@
+bundle:
+  name: ecom_fulfillment_pipeline
+
+resources:
+  schemas:
+    fulfillment_schema:
+      name: fulfillment
+      catalog_name: workspace
+
+  pipelines:
+    fulfillment_m1_pipeline:
+      name: ecom_fulfillment_m1
+      catalog: workspace
+      schema: ${resources.schemas.fulfillment_schema.name}
+      serverless: true
+      continuous: false
+      libraries:
+        - file:
+            path: ./src/pipeline/bronze.py
+        - file:
+            path: ./src/pipeline/silver.py
+        - file:
+            path: ./src/pipeline/gold.py
+
+targets:
+  dev:
+    mode: development
+    default: true
