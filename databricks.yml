@@ -8,19 +8,35 @@ resources:
       catalog_name: workspace
 
   pipelines:
-    fulfillment_m1_pipeline:
-      name: ecom_fulfillment_m1
+    fulfillment_pipeline:
+      name: ecom_fulfillment
       catalog: workspace
       schema: ${resources.schemas.fulfillment_schema.name}
       serverless: true
       continuous: false
       libraries:
-        - file:
-            path: ./src/pipeline/bronze.py
-        - file:
-            path: ./src/pipeline/silver.py
-        - file:
-            path: ./src/pipeline/gold.py
+        - notebook:
+            path: ./src/pipeline/bronze.ipynb
+        - notebook:
+            path: ./src/pipeline/silver.ipynb
+        - notebook:
+            path: ./src/pipeline/gold.ipynb
+
+  jobs:
+    fulfillment_validate:
+      name: ecom_fulfillment_validate
+      tasks:
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.fulfillment_pipeline.id}
+        - task_key: validate_gold
+          depends_on:
+            - task_key: run_pipeline
+          notebook_task:
+            notebook_path: ./src/validate.ipynb
+            base_parameters:
+              catalog: workspace
+              schema: ${resources.schemas.fulfillment_schema.name}
 
 targets:
   dev:
