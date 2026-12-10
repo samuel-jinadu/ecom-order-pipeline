@@ -37,7 +37,6 @@ Orders are deterministically partitioned across channels using `abs(hash(order_i
 │   └── validate.ipynb          # Validates gold output against independent answer key
 ├── databricks.yml              # DAB bundle definition (pipeline + job)
 ├── pyproject.toml              # Python dependencies (uv)
-├── pack.sh                     # Helper script to package/upload
 └── profile.sh                  # Regenerates PROFILE.md
 ```
 
